@@ -1,20 +1,19 @@
 package com.example.demo;
 
 public class Pokemon {
+    private Integer id;
+    private String name;
+    private String type;
+    private String region;
+    private Integer weight;
+    private Integer height;
 
-    int ID;
-    String name;
-    String type;
-    String home;
-    int weight;
-    int height;
-
-    public int getID() {
-        return ID;
+    public Integer getId() {
+        return id;
     }
 
-    public void setID(int ID) {
-        this.ID = ID;
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -33,31 +32,28 @@ public class Pokemon {
         this.type = type;
     }
 
-    public String getHome() {
-        return home;
+    public String getRegion() {
+        return region;
     }
 
-    public void setHome(String home) {
-        this.home = home;
+    public void setRegion(String region) {
+        this.region = region;
     }
 
-    public int getWeight() {
+    public Integer getWeight() {
         return weight;
     }
 
-    public void setWeight(int weight) {
+    public void setWeight(Integer weight) {
         this.weight = weight;
     }
 
-    public int getHeight() {
+    public Integer getHeight() {
         return height;
     }
 
-    public void setHeight(int height) {
+    public void setHeight(Integer height) {
         this.height = height;
     }
-
-
 }
-
 

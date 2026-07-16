@@ -20,8 +20,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 const schemaData = {
                     ID: pokemon.id,
                     Name: pokemon.name,
-                    PokemonType: pokemon.pokemontype,   // match backend JSON
-                    HomeRegion: pokemon.homeregion,     // match backend JSON
+                    PokemonType: pokemon.type,     // lowercase
+                    HomeRegion: pokemon.region,    // lowercase
                     Weight: pokemon.weight,
                     Height: pokemon.height
                 };
@@ -29,8 +29,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 // Display in browser
                 resultsDiv.innerHTML = `
                     <h3>${schemaData.Name}</h3>
-                    <p>Type: ${schemaData.PokemonType}</p>
-                    <p>Region: ${schemaData.HomeRegion}</p>
+                    <p>Type: ${schemaData.Type}</p>
+                    <p>Region: ${schemaData.Region}</p>
                     <p>Weight: ${schemaData.Weight}</p>
                     <p>Height: ${schemaData.Height}</p>
                 `;
