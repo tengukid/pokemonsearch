@@ -1,6 +1,6 @@
 package com.example.demo;
 
-public class Pokemon {
+public class PokemonPostRequestDTO {
     private Integer id;
     private String name;
     private String type;

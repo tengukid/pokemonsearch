@@ -11,28 +11,37 @@ public class PokemonDao {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    public List<Pokemon> findAll() {
+    public List<PokemonResponseDTO> findAll() {
         String sql = "SELECT * FROM Pokemon";
         return jdbcTemplate.query(sql, new PokemonRowMapper());
     }
 
-    public Pokemon findById(int id) {
+    public PokemonResponseDTO findById(int id) {
         String sql = "SELECT * FROM Pokemon WHERE ID = ?";
         return jdbcTemplate.queryForObject(sql, new PokemonRowMapper(), id);
     }
 
-    public Pokemon findByName(String name) {
+    public PokemonResponseDTO findByName(String name) {
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be null or empty");
+        }
+
+        String normalized = name.toUpperCase();
+
+
         String sql = "SELECT * FROM Pokemon WHERE NAME = ?";
-        List<Pokemon> results = jdbcTemplate.query(sql, new PokemonRowMapper(), name);
+        List<PokemonResponseDTO> results = jdbcTemplate.query(sql, new PokemonRowMapper(), normalized);
         return results.isEmpty() ? null : results.get(0);
     }
 
-    public List<Pokemon> findByType(String type) {
+    public List<PokemonResponseDTO> findByType(String type) {
         String sql = "SELECT * FROM Pokemon WHERE PokemonType LIKE ?";
         return jdbcTemplate.query(sql, new PokemonRowMapper(), "%" + type + "%");
     }
 
-    public int save(Pokemon pokemon) {
+
+    public int save(PokemonPostRequestDTO pokemon) {
         String sql = "INSERT INTO Pokemon (ID, Name, PokemonType, HomeRegion, Weight, Height) VALUES (?, ?, ?, ?, ?, ?)";
         return jdbcTemplate.update(sql,
                 pokemon.getId(),

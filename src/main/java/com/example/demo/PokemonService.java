@@ -13,25 +13,59 @@ public class PokemonService {
         this.dao = dao;
     }
 
-    public List<Pokemon> getAllPokemon() {
+    public List<PokemonResponseDTO> getAllPokemon() {
         return dao.findAll();
     }
 
-    public Pokemon getPokemonById(int id) {
+    public PokemonResponseDTO getPokemonById(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID must be positive");
+        }
         return dao.findById(id);
     }
 
-    public Pokemon getPokemonByName(String name) {
-        return dao.findByName(name);
+    public PokemonResponseDTO getPokemonByName(String name) {
+        validateName(name);
+        String normalized = normalizeCapitalized(name);
+        return dao.findByName(normalized);
     }
 
-    public List<Pokemon> getPokemonByType(String type) {
-        return dao.findByType(type);
+    public List<PokemonResponseDTO> getPokemonByType(String type) {
+        validateType(type);
+        String normalized = normalizeCapitalized(type);
+        return dao.findByType(normalized);
     }
 
-    public int savePokemon(Pokemon pokemon) {
+
+    public int savePokemon(PokemonPostRequestDTO pokemon) {
+        validatePokemon(pokemon);
+        pokemon.setName(normalizeCapitalized(pokemon.getName()));
+        pokemon.setType(normalizeCapitalized(pokemon.getType()));
         return dao.save(pokemon);
     }
+
+    private void validateName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be null or empty");
+        }
+    }
+
+    private void validateType(String type) {
+        if (type == null || type.isBlank()) {
+            throw new IllegalArgumentException("Type cannot be null or empty");
+        }
+    }
+
+    private void validatePokemon(PokemonPostRequestDTO pokemon) {
+        if (pokemon == null) {
+            throw new IllegalArgumentException("Pokemon cannot be null");
+        }
+        validateName(pokemon.getName());
+        validateType(pokemon.getType());
+    }
+
+    private String normalizeCapitalized(String value) {
+        value = value.toLowerCase();
+        return Character.toUpperCase(value.charAt(0)) + value.substring(1);
+    }
 }
-
-

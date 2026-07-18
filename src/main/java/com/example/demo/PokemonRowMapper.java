@@ -4,10 +4,10 @@ import org.springframework.jdbc.core.RowMapper;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class PokemonRowMapper implements RowMapper<Pokemon> {
+public class PokemonRowMapper implements RowMapper<PokemonResponseDTO> {
     @Override
-    public Pokemon mapRow(ResultSet rs, int rowNum) throws SQLException {
-        Pokemon pokemon = new Pokemon();
+    public PokemonResponseDTO mapRow(ResultSet rs, int rowNum) throws SQLException {
+        PokemonResponseDTO pokemon = new PokemonResponseDTO();
         pokemon.setId(rs.getInt("ID"));
         pokemon.setName(rs.getString("Name"));
         pokemon.setType(rs.getString("PokemonType"));
