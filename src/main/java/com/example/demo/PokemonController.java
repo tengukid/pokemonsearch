@@ -33,29 +33,31 @@ public class PokemonController {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    // ---------- GET ALL ----------
+
     @GetMapping("/all")
     public ResponseEntity<List<PokemonResponseDTO>> getAllPokemon() {
         return ResponseEntity.ok(pokemonService.getAllPokemon());
     }
 
-    // ---------- GET BY ID ----------
+
     @GetMapping("/{id}")
     public ResponseEntity<PokemonResponseDTO> getPokemonById(@PathVariable int id) {
         PokemonResponseDTO pokemon = pokemonService.getPokemonById(id);
         return pokemon == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(pokemon);
     }
 
-    // ---------- GET BY NAME ----------
+
     @GetMapping("/name/{name}")
     public ResponseEntity<PokemonResponseDTO> getPokemonByName(@PathVariable String name) {
         PokemonResponseDTO pokemon = pokemonService.getPokemonByName(name);
         return pokemon == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(pokemon);
     }
 
-    // ---------- GET BY TYPE ----------
+
     @GetMapping("/pokemon/type/{type}")
     public List<PokemonResponseDTO> getByType(@PathVariable String type) {
         return pokemonService.getPokemonByType(type);
     }
+
+
 }

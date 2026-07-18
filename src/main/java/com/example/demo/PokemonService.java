@@ -1,15 +1,18 @@
 package com.example.demo;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
 @Service
 public class PokemonService {
 
-    private final PokemonDao dao;
+    private final PokemonDAO dao;
 
-    public PokemonService(PokemonDao dao) {
+    public PokemonService(PokemonDAO dao) {
         this.dao = dao;
     }
 
@@ -68,4 +71,7 @@ public class PokemonService {
         value = value.toLowerCase();
         return Character.toUpperCase(value.charAt(0)) + value.substring(1);
     }
+
+
+
 }

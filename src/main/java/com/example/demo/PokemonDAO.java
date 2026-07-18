@@ -3,10 +3,11 @@ import org.springframework.stereotype.Repository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository
-public class PokemonDao {
+public class PokemonDAO {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -52,4 +53,47 @@ public class PokemonDao {
                 pokemon.getHeight()
         );
     }
+
+    public int patch(int id, PokemonPatchRequestDTO patchRequest) {
+
+        StringBuilder sql = new StringBuilder("UPDATE Pokemon SET ");
+        List<Object> params = new ArrayList<>();
+
+        if (patchRequest.getName() != null) {
+            sql.append("Name = ?, ");
+            params.add(patchRequest.getName());
+        }
+
+        if (patchRequest.getType() != null) {
+            sql.append("PokemonType = ?, ");
+            params.add(patchRequest.getType());
+        }
+
+        if (patchRequest.getRegion() != null) {
+            sql.append("HomeRegion = ?, ");
+            params.add(patchRequest.getRegion());
+        }
+
+        if (patchRequest.getWeight() != null) {
+            sql.append("Weight = ?, ");
+            params.add(patchRequest.getWeight());
+        }
+
+        if (patchRequest.getHeight() != null) {
+            sql.append("Height = ?, ");
+            params.add(patchRequest.getHeight());
+        }
+
+        if (params.isEmpty()) {
+            throw new IllegalArgumentException("No fields provided for update");
+        }
+
+        sql.setLength(sql.length() - 2);
+
+        sql.append(" WHERE ID = ?");
+        params.add(id);
+
+        return jdbcTemplate.update(sql.toString(), params.toArray());
+    }
+
 }
