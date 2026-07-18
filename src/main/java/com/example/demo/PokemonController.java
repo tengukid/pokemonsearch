@@ -59,5 +59,11 @@ public class PokemonController {
         return pokemonService.getPokemonByType(type);
     }
 
-
+    @PatchMapping("/{id}")
+    public PokemonPatchResponseDTO patchPokemon(
+            @PathVariable int id,
+            @RequestBody PokemonPatchRequestDTO patchRequest
+    ) {
+        return pokemonService.patchPokemon(id, patchRequest);
+    }
 }

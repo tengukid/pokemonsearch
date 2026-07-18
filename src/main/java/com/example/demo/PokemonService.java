@@ -72,6 +72,40 @@ public class PokemonService {
         return Character.toUpperCase(value.charAt(0)) + value.substring(1);
     }
 
+    public PokemonPatchResponseDTO patchPokemon(int id, PokemonPatchRequestDTO patch) {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID must be positive");
+        }
+
+        if (patch == null) {
+            throw new IllegalArgumentException("Patch body cannot be null");
+        }
+
+        // Normalize casing if needed
+        if (patch.getName() != null) {
+            patch.setName(normalizeCapitalized(patch.getName()));
+        }
+
+        if (patch.getType() != null) {
+            patch.setType(normalizeCapitalized(patch.getType()));
+        }
+
+        dao.patch(id, patch);
+
+        // Return updated Pokémon
+        PokemonResponseDTO updated = dao.findById(id);
+
+        return new PokemonPatchResponseDTO(
+                updated.getId(),
+                updated.getName(),
+                updated.getType(),
+                updated.getRegion(),
+                updated.getWeight(),
+                updated.getHeight()
+        );
+    }
+
 
 
 }
